@@ -55,24 +55,23 @@ async function runSafe(): Promise<number> {
   );
   return account.balance;
 }
+function format(label: string, value: number): string {
+  return `${label.padStart(16)}: ${String(value).padStart(2)} / ${N_TASKS}  [${value === N_TASKS ? "OK" : "LOST UPDATES"
+    }]`;
+}
 
 async function main(): Promise<void> {
   console.log(`${N_TASKS} concurrent async read-modify-write tasks\n`);
 
-  const fmt = (label: string, value: number): string =>
-    `${label.padStart(16)}: ${String(value).padStart(2)} / ${N_TASKS}  [${
-      value === N_TASKS ? "OK" : "LOST UPDATES"
-    }]`;
-
   // No lock: tasks interleave at `await` and clobber each other's writes.
   const unsafe = await runUnsafe();
-  console.log(fmt("without lock", unsafe));
+  console.log(format("without lock", unsafe));
 
   // With the mutex: watch the [mutex] logs show the lock being granted,
   // queued, and handed off one caller at a time.
   console.log("\n--- with Mutex (logs below) ---");
   const safe = await runSafe();
-  console.log(fmt("with Mutex", safe));
+  console.log(format("with Mutex", safe));
 }
 
 main();
