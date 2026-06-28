@@ -1,0 +1,14 @@
+{
+  "name": "mutex-demo",
+  "version": "1.0.0",
+  "description": "Node.js Promise-based async mutex demo",
+  "type": "module",
+  "scripts": {
+    "demo": "node demo.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^26.0.1",
+    "typescript": "^6.0.3"
+  }
+}
